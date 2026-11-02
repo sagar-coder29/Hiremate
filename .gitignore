@@ -135,3 +135,7 @@ Thumbs.db
 
 # Static files collected
 staticfiles/
+
+# Node dependencies and visual review output
+node_modules/
+tools/visual-review/artifacts/

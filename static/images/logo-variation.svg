@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">HireMate</title>
+  <desc id="desc">Two people joining hands in a rounded blue square.</desc>
+  <defs>
+    <linearGradient id="tile" x1="24" y1="20" x2="232" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#19C7E5"/>
+      <stop offset="1" stop-color="#1260D7"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="44" y1="28" x2="199" y2="222" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".2"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#tile)"/>
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#shine)"/>
+  <g fill="#fff">
+    <circle cx="86" cy="73" r="16"/>
+    <circle cx="170" cy="73" r="16"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="21">
+    <path d="M83 111c-9 2-16 8-20 17l-23 53c-3 7 5 13 12 10l20-8 26-52"/>
+    <path d="M173 111c9 2 16 8 20 17l23 53c3 7-5 13-12 10l-20-8-26-52"/>
+  </g>
+  <path d="m93 134 25-17c6-4 13-3 18 1l9 7 12-8c6-4 13-3 18 2l12 12-31 35c-5 6-13 7-19 2l-10-8-8 6c-6 4-13 3-18-2l-20-19c-4-4-3-9 2-12l10 1Z" fill="#fff" stroke="#0758C4" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="m113 137 13-9c4-3 9-2 13 1l11 9c3 2 7 2 10 0l8-6" fill="none" stroke="#0758C4" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="m105 151 12 11m-1-18 13 12m-1-19 12 11" fill="none" stroke="#B9EEFF" stroke-linecap="round" stroke-width="5"/>
+</svg>
