@@ -1,48 +1,78 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Login - HireMate{% endblock %}
 
 {% block content %}
-<section class="auth-section">
+<section class="auth-section auth-section--split">
     <div class="container">
-        <div class="auth-card fade-in">
-            <h2>Welcome Back</h2>
-            <p class="auth-subtitle">Log in to your HireMate account</p>
+        <div class="auth-shell fade-in">
+            <aside class="auth-visual">
+                <video class="auth-visual__video" data-ambient autoplay muted loop playsinline preload="metadata"
+                       poster="{% static 'images/posters/painter-poster.jpg' %}">
+                    <source src="{% static 'videos/painter.mp4' %}" type="video/mp4">
+                </video>
+                <div class="auth-visual__veil" aria-hidden="true"></div>
 
-            <form method="post" class="auth-form">
-                {% csrf_token %}
-                {% if form.errors %}
-                <div class="alert alert-error">
-                    <span>Invalid username or password. Please try again.</span>
-                </div>
-                {% endif %}
-                <div class="form-group">
-                    <label for="id_username">Username</label>
-                    <input type="text" name="username" id="id_username" class="form-control" placeholder="Enter your username" autofocus required>
-                </div>
-                <div class="form-group">
-                    <label for="id_password">Password</label>
-                    <input type="password" name="password" id="id_password" class="form-control" placeholder="Enter your password" required>
-                </div>
-                <button type="submit" class="btn btn-primary btn-block">Login</button>
-            </form>
+                <span class="auth-visual__eyebrow"><span class="live-dot"></span> 500+ pros online</span>
 
-            <div class="auth-footer">
-                <p>Don't have an account?</p>
-                <div class="auth-links">
-                    <a href="{% url 'accounts:register_customer' %}" class="btn btn-outline btn-sm">Sign Up as Customer</a>
-                    <a href="{% url 'accounts:register_worker' %}" class="btn btn-outline btn-sm">Sign Up as Worker</a>
-                </div>
-            </div>
-
-            <div class="demo-credentials">
-                <h4><i class="fas fa-info-circle"></i> Demo Accounts</h4>
-                <div class="demo-grid">
-                    <div class="demo-item">
-                        <strong>Customer:</strong> demo_customer / demo1234
+                <div class="auth-visual__content">
+                    <h2>Good help is<br>one tap away.</h2>
+                    <p>Verified local professionals for every job — big or small. Book, chat and get it done.</p>
+                    <div class="auth-visual__proof">
+                        <div><strong>4.9★</strong><span>Avg. rating</span></div>
+                        <div><strong>10</strong><span>States</span></div>
+                        <div><strong>1 min</strong><span>To book</span></div>
                     </div>
-                    <div class="demo-item">
-                        <strong>Worker:</strong> demo_worker / demo1234
+                    <div class="auth-visual__card">
+                        <i class="fas fa-shield-halved"></i>
+                        <div>
+                            <strong>Verified &amp; insured</strong>
+                            <span>Every pro is background-checked</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="auth-card auth-card--split">
+                <h2>Welcome back.</h2>
+                <p class="auth-subtitle">Log in and let's get things done.</p>
+
+                <form method="post" class="auth-form">
+                    {% csrf_token %}
+                    {% if form.errors %}
+                    <div class="alert alert-error">
+                        <span>Invalid username or password. Please try again.</span>
+                    </div>
+                    {% endif %}
+                    <div class="form-group">
+                        <label for="id_username">Username</label>
+                        <input type="text" name="username" id="id_username" class="form-control" placeholder="Enter your username" autofocus required>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_password">Password</label>
+                        <input type="password" name="password" id="id_password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>New to HireMate? Create an account in under a minute.</p>
+                    <div class="auth-links">
+                        <a href="{% url 'accounts:register_customer' %}" class="btn btn-outline btn-sm">Sign Up as Customer</a>
+                        <a href="{% url 'accounts:register_worker' %}" class="btn btn-outline btn-sm">Sign Up as Worker</a>
+                    </div>
+                </div>
+
+                <div class="demo-credentials">
+                    <h4><i class="fas fa-bolt"></i> In a hurry? Try a demo account</h4>
+                    <div class="demo-fill">
+                        <button type="button" data-demo-user="demo_customer">
+                            <span>Use customer demo</span> <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button type="button" data-demo-user="demo_worker">
+                            <span>Use worker demo</span> <i class="fas fa-arrow-right"></i>
+                        </button>
                     </div>
                 </div>
             </div>

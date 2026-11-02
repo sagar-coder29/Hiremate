@@ -3,16 +3,15 @@
 {% block title %}{{ worker.user.get_full_name }} - HireMate{% endblock %}
 
 {% block content %}
-<section class="worker-detail-section">
+<section class="worker-detail-section" data-service="{{ worker.service_type }}">
     <div class="container">
         <a href="{% url 'profiles:worker_list' %}" class="back-link"><i class="fas fa-arrow-left"></i> Back to Workers</a>
 
         <div class="worker-profile fade-in">
             <div class="profile-header">
-                <div class="profile-avatar">
-                    <i class="fas fa-user-circle"></i>
-                </div>
+                <div class="profile-avatar" aria-hidden="true">{{ worker.user.get_full_name|slice:":1"|upper|default:"H" }}</div>
                 <div class="profile-info">
+                    <span class="profile-verified"><i class="fas fa-shield-halved"></i> Verified professional</span>
                     <h1>{{ worker.user.get_full_name }}</h1>
                     <span class="service-badge service-badge-lg">{{ worker.get_service_type_display }}</span>
                     <div class="profile-rating">
@@ -34,6 +33,12 @@
                         <i class="fas fa-calendar-plus"></i> Book Now
                     </a>
                 </div>
+                {% elif not user.is_authenticated %}
+                <div class="profile-action">
+                    <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-right-to-bracket"></i> Log in to Book
+                    </a>
+                </div>
                 {% endif %}
             </div>
 
@@ -50,7 +55,7 @@
                         <i class="fas fa-rupee-sign"></i>
                         <div>
                             <strong>Price</strong>
-                            <span>₹{{ worker.price_per_hour }} per hour</span>
+                            <span>₹{{ worker.price_per_hour }}/hr</span>
                         </div>
                     </div>
                     <div class="detail-card">
@@ -61,7 +66,7 @@
                         </div>
                     </div>
                     <div class="detail-card">
-                        <i class="fas fa-circle {% if worker.is_available %}text-success{% else %}text-danger{% endif %}"></i>
+                        <i class="fas {% if worker.is_available %}fa-calendar-check{% else %}fa-calendar-xmark{% endif %}"></i>
                         <div>
                             <strong>Availability</strong>
                             <span>{% if worker.is_available %}Available{% else %}Unavailable{% endif %}</span>

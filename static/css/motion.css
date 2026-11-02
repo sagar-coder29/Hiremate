@@ -1,0 +1,783 @@
+/* ============================================================
+   HireMate — Motion & Atmosphere
+   Loaded after style.css / components.css.
+   Rules: animate transform / opacity only, gate hover behind
+   pointer media queries, respect prefers-reduced-motion.
+   ============================================================ */
+
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+    --dur-fast: 140ms;
+    --dur-base: 220ms;
+    --dur-slow: 520ms;
+    --reveal-y: 22px;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   1. Page atmosphere — fixed aurora + grain behind content
+   ============================================================ */
+
+.page-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.aurora {
+    position: absolute;
+    width: 62vmax;
+    height: 62vmax;
+    border-radius: 50%;
+    opacity: 0.55;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+}
+
+.aurora-1 {
+    top: -26vmax;
+    left: -18vmax;
+    background: radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.20), rgba(124, 58, 237, 0) 62%);
+    animation: auroraDrift1 30s var(--ease-in-out) infinite alternate;
+}
+
+.aurora-2 {
+    top: 24vmax;
+    right: -24vmax;
+    background: radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.14), rgba(34, 197, 94, 0) 64%);
+    animation: auroraDrift2 36s var(--ease-in-out) infinite alternate;
+}
+
+.aurora-3 {
+    bottom: -30vmax;
+    left: 22vmax;
+    background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.12), rgba(6, 182, 212, 0) 66%);
+    animation: auroraDrift3 42s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes auroraDrift1 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); }
+}
+
+@keyframes auroraDrift2 {
+    from { transform: translate3d(0, 0, 0) scale(1.05); }
+    to   { transform: translate3d(-5vmax, -6vmax, 0) scale(0.95); }
+}
+
+@keyframes auroraDrift3 {
+    from { transform: translate3d(0, 0, 0) scale(0.95); }
+    to   { transform: translate3d(-4vmax, -3vmax, 0) scale(1.1); }
+}
+
+.grain {
+    position: absolute;
+    inset: -50%;
+    background-image: var(--grain);
+    opacity: 0.028;
+    mix-blend-mode: multiply;
+    animation: grainShift 8s steps(6) infinite;
+}
+
+@keyframes grainShift {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(2%, 1%, 0); }
+}
+
+/* Keep page content above the atmosphere */
+body > nav,
+body > main,
+body > footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Scroll progress */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 1200;
+    pointer-events: none;
+}
+
+.scroll-progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--primary), var(--cta) 70%, var(--accent));
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.5);
+}
+
+/* ============================================================
+   2. Cross-document view transitions (Chrome/Edge)
+   ============================================================ */
+
+@view-transition {
+    navigation: auto;
+}
+
+.navbar {
+    view-transition-name: navbar;
+}
+
+::view-transition-old(root) {
+    animation: vtOut 160ms var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+    animation: vtIn 260ms var(--ease-out) both;
+}
+
+::view-transition-old(navbar),
+::view-transition-new(navbar) {
+    animation: none;
+}
+
+@keyframes vtOut {
+    to { opacity: 0; }
+}
+
+@keyframes vtIn {
+    from { opacity: 0; }
+}
+
+/* ============================================================
+   3. Scroll reveals
+   ============================================================ */
+
+html.js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y), 0);
+    transition:
+        opacity 640ms var(--ease-soft) var(--d, 0ms),
+        transform 760ms var(--ease-out) var(--d, 0ms);
+}
+
+html.js [data-reveal="scale"] {
+    transform: translate3d(0, 14px, 0) scale(0.97);
+}
+
+html.js [data-reveal="clip"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 900ms var(--ease-in-out) var(--d, 0ms);
+}
+
+html.js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+}
+
+html.js [data-reveal="clip"].is-in {
+    clip-path: inset(0 0 0 0);
+}
+
+/* Unify the legacy .fade-in utility with the new reveal system.
+   Elements keep their markup; only the motion changes. */
+html.js .fade-in {
+    animation: none !important;
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y), 0);
+    transition:
+        opacity 680ms var(--ease-soft) var(--d, 0ms),
+        transform 780ms var(--ease-out) var(--d, 0ms);
+    will-change: opacity, transform;
+}
+
+html.js .fade-in.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Main content fade-in fallback for browsers without view transitions */
+@supports not (view-transition-name: none) {
+    html.js main.main-content {
+        animation: pageIn 380ms var(--ease-soft) both;
+    }
+}
+
+@keyframes pageIn {
+    from { opacity: 0; }
+}
+
+/* ============================================================
+   4. Navigation
+   ============================================================ */
+
+.navbar {
+    transition: box-shadow 300ms var(--ease-out), background-color 300ms ease, backdrop-filter 300ms ease;
+}
+
+.navbar.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.22);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.nav-container {
+    transition: height 280ms var(--ease-out);
+}
+
+.navbar.is-scrolled .nav-container {
+    height: 56px;
+}
+
+.nav-links > li > a:not(.btn) {
+    position: relative;
+    transition: color 180ms ease, background-color 180ms ease;
+}
+
+.nav-links > li > a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.45;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms var(--ease-out);
+}
+
+.nav-links > li > a:not(.btn):hover::after {
+    transform: scaleX(1);
+}
+
+.nav-brand .nav-logo {
+    transition: transform 320ms var(--ease-out);
+}
+
+/* Mobile drawer — animate instead of hard display swap */
+@media (max-width: 768px) {
+    .navbar.is-scrolled .nav-links {
+        top: 56px;
+    }
+
+    .nav-links {
+        display: flex;
+        opacity: 0;
+        visibility: hidden;
+        transform: translate3d(0, -10px, 0);
+        transition:
+            opacity 160ms var(--ease-out),
+            transform 200ms var(--ease-out),
+            visibility 0s linear 200ms;
+    }
+
+    .nav-links.active {
+        display: flex;
+        opacity: 1;
+        visibility: visible;
+        transform: translate3d(0, 0, 0);
+        transition:
+            opacity 180ms var(--ease-out),
+            transform 240ms var(--ease-out);
+    }
+
+    .nav-links.active > li {
+        animation: navItemIn 320ms var(--ease-out) both;
+    }
+
+    .nav-links.active > li:nth-child(1) { animation-delay: 30ms; }
+    .nav-links.active > li:nth-child(2) { animation-delay: 60ms; }
+    .nav-links.active > li:nth-child(3) { animation-delay: 90ms; }
+    .nav-links.active > li:nth-child(4) { animation-delay: 120ms; }
+    .nav-links.active > li:nth-child(5) { animation-delay: 150ms; }
+    .nav-links.active > li:nth-child(6) { animation-delay: 180ms; }
+}
+
+@keyframes navItemIn {
+    from { opacity: 0; transform: translate3d(0, -6px, 0); }
+}
+
+/* ============================================================
+   5. Buttons & press feedback
+   ============================================================ */
+
+/* components.css loads after style.css and flattens the brand
+   buttons (white fill, fixed 36px height). Restore them here. */
+.btn.btn {
+    height: auto;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.btn.btn-sm {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+}
+
+.btn.btn-lg {
+    padding: 14px 28px;
+    font-size: 1rem;
+}
+
+.btn.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    border-color: transparent;
+}
+
+.btn.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-dark), #5B21B6);
+    color: var(--white);
+}
+
+.btn.btn-cta {
+    background: linear-gradient(135deg, var(--cta), var(--cta-dark));
+    color: var(--white);
+    border-color: transparent;
+}
+
+.btn.btn-cta:hover {
+    background: linear-gradient(135deg, var(--cta-dark), #15803D);
+    color: var(--white);
+}
+
+.btn.btn-outline {
+    background: transparent;
+    border-color: var(--gray-300);
+    color: var(--gray-700);
+    box-shadow: none;
+}
+
+.btn.btn-outline:hover {
+    background: rgba(124, 58, 237, 0.04);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Outline buttons on dark surfaces must override the base rule above */
+.hero .btn.btn-outline {
+    border-color: rgba(255, 255, 255, 0.42);
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+}
+
+.hero .btn.btn-outline:hover {
+    border-color: var(--white);
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.cta-section .btn.btn-outline {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.cta-section .btn.btn-outline:hover {
+    border-color: var(--white);
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.btn.btn-danger {
+    background: var(--danger);
+    color: var(--white);
+}
+
+.btn.btn-danger:hover {
+    background: #dc2626;
+    color: var(--white);
+}
+
+.btn {
+    transition:
+        transform 160ms var(--ease-out),
+        box-shadow 180ms var(--ease-out),
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease;
+}
+
+.btn:active {
+    transform: scale(0.97);
+    transition-duration: 90ms;
+}
+
+.btn-cta {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.btn-cta::after {
+    content: '';
+    position: absolute;
+    inset: -40% -60%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%);
+    transform: translate3d(-70%, 0, 0) rotate(8deg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-cta:hover::after {
+        animation: sheen 700ms var(--ease-out);
+    }
+}
+
+@keyframes sheen {
+    0%   { opacity: 0; transform: translate3d(-80%, 0, 0) rotate(8deg); }
+    30%  { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(80%, 0, 0) rotate(8deg); }
+}
+
+/* ============================================================
+   6. Cards — spotlight, tilt easing
+   ============================================================ */
+
+[data-spotlight] {
+    position: relative;
+    isolation: isolate;
+}
+
+[data-spotlight]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        200px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(124, 58, 237, 0.08),
+        transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 260ms var(--ease-out);
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-spotlight]:hover::after {
+    opacity: 1;
+}
+
+/* Content sits above the spotlight wash */
+[data-spotlight] > * {
+    position: relative;
+    z-index: 1;
+}
+
+[data-tilt] {
+    transform-style: preserve-3d;
+    transition: transform 520ms var(--ease-out);
+}
+
+[data-tilt].is-tilting {
+    transition: transform 90ms linear;
+}
+
+.service-card,
+.worker-card,
+.trust-card {
+    will-change: transform;
+}
+
+/* Icon lift on card hover */
+@media (hover: hover) and (pointer: fine) {
+    .service-card:hover .service-icon {
+        transform: translateY(-2px) scale(1.08) rotate(-3deg);
+        transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+    }
+
+    .worker-card:hover .worker-avatar {
+        transform: scale(1.05);
+        transition: transform 300ms var(--ease-out);
+    }
+}
+
+.worker-avatar {
+    transition: transform 300ms var(--ease-out);
+}
+
+/* ============================================================
+   7. Hero
+   ============================================================ */
+
+.hero-title .word {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) rotate(1.5deg);
+    filter: blur(5px);
+    animation: wordIn 820ms var(--ease-out) forwards;
+    animation-delay: calc(var(--i, 0) * 65ms + 120ms);
+    will-change: transform, opacity, filter;
+}
+
+@keyframes wordIn {
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        filter: blur(0);
+    }
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 10px;
+    margin-bottom: 20px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    animation: eyebrowIn 600ms var(--ease-out) 40ms forwards;
+}
+
+.hero-eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+    animation: livePulse 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes eyebrowIn {
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes livePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
+    50%      { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+}
+
+/* Scroll-linked hero exit (JS sets --hero-exit 0 → 1) */
+.hero-content {
+    transform: translate3d(0, calc(var(--hero-exit, 0) * 48px), 0);
+    opacity: calc(1 - var(--hero-exit, 0) * 0.85);
+    will-change: transform, opacity;
+}
+
+.hero-subtitle,
+.hero-actions,
+.hero-stats {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    animation: heroRise 720ms var(--ease-out) forwards;
+}
+
+.hero-subtitle { animation-delay: 460ms; }
+.hero-actions  { animation-delay: 550ms; }
+.hero-stats    { animation-delay: 640ms; }
+
+@keyframes heroRise {
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.hero-bg-3d {
+    transform: translate3d(0, calc(var(--hero-exit, 0) * 80px), 0);
+}
+
+.hero-scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    opacity: calc(1 - var(--hero-exit, 0) * 2);
+    pointer-events: none;
+}
+
+.hero-scroll-cue .rail {
+    width: 1px;
+    height: 34px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-scroll-cue .rail::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: #fff;
+    animation: railRun 2s var(--ease-in-out) infinite;
+}
+
+@keyframes railRun {
+    0%   { transform: translateY(0); opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: translateY(340%); opacity: 0; }
+}
+
+/* ============================================================
+   8. Section polish
+   ============================================================ */
+
+.section-title,
+.section-subtitle {
+    text-wrap: balance;
+}
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.service-card,
+.step-card,
+.trust-card,
+.chart-card,
+.stats-card-horizontal {
+    transition:
+        transform 260ms var(--ease-out),
+        box-shadow 260ms var(--ease-out),
+        border-color 260ms ease,
+        background-color 260ms ease;
+}
+
+.chart-card canvas {
+    animation: chartIn 700ms var(--ease-out) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+}
+
+@keyframes chartIn {
+    from { opacity: 0; transform: scale(0.98); }
+}
+
+/* ============================================================
+   9. Forms
+   ============================================================ */
+
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    transition: border-color 160ms ease, box-shadow 200ms var(--ease-out), background-color 160ms ease;
+}
+
+.form-control:focus,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: none;
+    border-color: rgba(124, 58, 237, 0.55);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+}
+
+/* ============================================================
+   10. Accessibility & fallbacks
+   ============================================================ */
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    html.js [data-reveal],
+    html.js [data-reveal].is-in {
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+        transition: none;
+    }
+
+    html.js .fade-in,
+    html.js .fade-in.is-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        animation: none;
+    }
+
+    .hero-title .word,
+    .hero-eyebrow {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        animation: none;
+    }
+
+    .hero-subtitle,
+    .hero-actions,
+    .hero-stats {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    .hero-content,
+    .hero-bg-3d {
+        transform: none !important;
+        opacity: 1 !important;
+    }
+
+    .hero-scroll-cue,
+    .grain,
+    .scroll-progress {
+        display: none;
+    }
+
+    .aurora {
+        animation: none;
+    }
+
+    .btn-cta::after {
+        display: none;
+    }
+
+    [data-tilt] {
+        transform: none !important;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
+}

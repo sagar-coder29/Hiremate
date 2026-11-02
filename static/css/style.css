@@ -2611,6 +2611,15 @@ select.form-control {
     padding: 24px;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--gray-200);
+    min-width: 0;
+}
+
+.charts-grid .chart-body {
+    min-width: 0;
+}
+
+.charts-grid canvas {
+    max-width: 100%;
 }
 
 .chart-card h3 {
@@ -3076,6 +3085,17 @@ select.form-control {
 
 .booking-form.glass-card {
     padding: 32px;
+}
+
+.booking-form textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    resize: vertical;
+}
+
+.booking-form .map-header {
+    flex-wrap: wrap;
 }
 
 .form-section {

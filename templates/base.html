@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}HireMate{% endblock %}</title>
-    <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+    <link rel="icon" href="{% static 'images/logo-variation.svg' %}" type="image/svg+xml">
+    <script>document.documentElement.classList.add('js');</script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -35,13 +36,23 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'css/shadcn.css' %}">
     <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/motion.css' %}">
+    <link rel="stylesheet" href="{% static 'css/experience.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
 <body>
+    <div class="page-atmosphere" aria-hidden="true">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+        <div class="grain"></div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
     <nav class="navbar">
         <div class="container nav-container">
             <a href="{% url 'home' %}" class="nav-brand">
-                <img src="{% static 'images/logo.png' %}" alt="HireMate" class="nav-logo">
+                <img src="{% static 'images/logo-variation.svg' %}" alt="" class="nav-logo">
                 <span>HireMate</span>
             </a>
             <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
@@ -117,11 +128,13 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 HireMate. All rights reserved.</p>
+                <p>&copy; 2026 HireMate. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
+    <script src="{% static 'js/motion.js' %}"></script>
+    <script src="{% static 'js/experience.js' %}"></script>
     <script src="{% static 'js/main.js' %}"></script>
     {% block extra_js %}{% endblock %}
 </body>

@@ -1,0 +1,906 @@
+/* ============================================================
+   HireMate — Experience layer
+   Colour-coded services, friendlier auth pages and polish that
+   applies across the whole site.
+   ============================================================ */
+
+/* ============================================================
+   1. Service colour system
+   Each service gets its own tone so pages feel alive and every
+   card is instantly recognisable.
+   ============================================================ */
+
+[data-service] {
+    --svc: #7c3aed;
+    --svc-2: #a78bfa;
+    --svc-soft: #f3e8ff;
+    --svc-deep: #5b21b6;
+    --svc-rgb: 124, 58, 237;
+}
+
+[data-service="electrician"] {
+    --svc: #ca8a04;
+    --svc-2: #facc15;
+    --svc-soft: #fef9c3;
+    --svc-deep: #854d0e;
+    --svc-rgb: 202, 138, 4;
+}
+
+[data-service="plumber"] {
+    --svc: #0891b2;
+    --svc-2: #22d3ee;
+    --svc-soft: #cffafe;
+    --svc-deep: #155e75;
+    --svc-rgb: 8, 145, 178;
+}
+
+[data-service="carpenter"] {
+    --svc: #d97706;
+    --svc-2: #fbbf24;
+    --svc-soft: #fef3c7;
+    --svc-deep: #92400e;
+    --svc-rgb: 217, 119, 6;
+}
+
+[data-service="painter"] {
+    --svc: #16a34a;
+    --svc-2: #4ade80;
+    --svc-soft: #dcfce7;
+    --svc-deep: #166534;
+    --svc-rgb: 22, 163, 74;
+}
+
+[data-service="cleaner"] {
+    --svc: #0d9488;
+    --svc-2: #2dd4bf;
+    --svc-soft: #ccfbf1;
+    --svc-deep: #115e59;
+    --svc-rgb: 13, 148, 136;
+}
+
+[data-service="mechanic"] {
+    --svc: #2563eb;
+    --svc-2: #60a5fa;
+    --svc-soft: #dbeafe;
+    --svc-deep: #1e40af;
+    --svc-rgb: 37, 99, 235;
+}
+
+[data-service="gardener"] {
+    --svc: #65a30d;
+    --svc-2: #a3e635;
+    --svc-soft: #ecfccb;
+    --svc-deep: #3f6212;
+    --svc-rgb: 101, 163, 13;
+}
+
+[data-service="mover"] {
+    --svc: #ea580c;
+    --svc-2: #fb923c;
+    --svc-soft: #ffedd5;
+    --svc-deep: #9a3412;
+    --svc-rgb: 234, 88, 12;
+}
+
+[data-service="pest_control"] {
+    --svc: #9333ea;
+    --svc-2: #c084fc;
+    --svc-soft: #f3e8ff;
+    --svc-deep: #6b21a8;
+    --svc-rgb: 147, 51, 234;
+}
+
+[data-service="ac_repair"] {
+    --svc: #0284c7;
+    --svc-2: #38bdf8;
+    --svc-soft: #e0f2fe;
+    --svc-deep: #075985;
+    --svc-rgb: 2, 132, 199;
+}
+
+/* ============================================================
+   2. Service cards
+   ============================================================ */
+
+.service-card {
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 62%, rgba(var(--svc-rgb), 0.035) 100%);
+}
+
+.service-card::before {
+    background: linear-gradient(90deg, var(--svc), var(--svc-2));
+}
+
+.service-card:hover {
+    box-shadow: 0 18px 34px -20px rgba(var(--svc-rgb), 0.55);
+    border-color: rgba(var(--svc-rgb), 0.28);
+}
+
+.service-icon {
+    background: linear-gradient(135deg, var(--svc), var(--svc-2));
+    box-shadow: 0 10px 22px -14px rgba(var(--svc-rgb), 0.8);
+}
+
+.service-card:hover .service-icon {
+    box-shadow: 0 14px 26px -12px rgba(var(--svc-rgb), 0.75);
+}
+
+.service-card h3 {
+    transition: color var(--dur-base);
+}
+
+.service-card:hover h3 {
+    color: var(--svc-deep);
+}
+
+/* ============================================================
+   3. Worker cards
+   ============================================================ */
+
+.worker-card {
+    position: relative;
+    border-top: 3px solid transparent;
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        linear-gradient(180deg, rgba(var(--svc-rgb), 0.45), rgba(var(--svc-rgb), 0.05)) border-box;
+}
+
+.worker-card:hover {
+    border-color: rgba(var(--svc-rgb), 0.28);
+    box-shadow: 0 20px 40px -24px rgba(var(--svc-rgb), 0.6);
+}
+
+.worker-card .worker-info {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+    margin-bottom: 0;
+}
+
+.worker-card .worker-avatar {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--svc-soft), #ffffff);
+    color: var(--svc-deep);
+    border: 1px solid rgba(var(--svc-rgb), 0.22);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    box-shadow: inset 0 1px 0 #fff;
+}
+
+.worker-card .worker-info h3 {
+    font-size: 1.02rem;
+    line-height: 1.25;
+}
+
+.worker-card .worker-info > div {
+    flex-wrap: wrap;
+    row-gap: 4px;
+}
+
+.worker-card .service-badge {
+    margin-top: 6px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--svc), var(--svc-2));
+    box-shadow: 0 6px 14px -10px rgba(var(--svc-rgb), 0.9);
+}
+
+.worker-card .worker-meta i {
+    color: var(--svc);
+}
+
+.worker-card .verified-badge {
+    color: var(--svc);
+}
+
+.worker-card .worker-card-footer .btn-primary {
+    background: var(--svc);
+    border-color: var(--svc);
+}
+
+.worker-card .worker-card-footer .btn-primary:hover {
+    background: var(--svc-deep);
+    border-color: var(--svc-deep);
+}
+
+/* Balanced 4-up service grid on desktop */
+@media (min-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1023px) and (min-width: 641px) {
+    .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .service-card {
+        padding: 22px 12px;
+    }
+
+    .service-icon {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* ============================================================
+   3b. Worker profile page
+   ============================================================ */
+
+.worker-detail-section .worker-profile {
+    border-top: 4px solid var(--svc);
+    box-shadow: 0 30px 70px -50px rgba(var(--svc-rgb), 0.55);
+}
+
+.worker-detail-section .profile-header {
+    background:
+        linear-gradient(120deg, rgba(var(--svc-rgb), 0.08), rgba(var(--svc-rgb), 0.015) 65%, rgba(255, 255, 255, 0)),
+        #ffffff;
+    border-bottom: 1px solid rgba(var(--svc-rgb), 0.12);
+}
+
+.worker-detail-section .profile-avatar {
+    width: 86px;
+    height: 86px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--svc), var(--svc-2));
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    box-shadow: 0 16px 30px -16px rgba(var(--svc-rgb), 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.profile-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--svc-deep);
+}
+
+.profile-verified i {
+    color: var(--svc);
+}
+
+.worker-detail-section .service-badge {
+    background: linear-gradient(135deg, var(--svc), var(--svc-2));
+    color: #fff;
+    box-shadow: 0 8px 18px -12px rgba(var(--svc-rgb), 0.9);
+}
+
+.worker-detail-section .profile-action .btn-primary {
+    background: var(--svc);
+    border-color: var(--svc);
+    box-shadow: 0 16px 28px -18px rgba(var(--svc-rgb), 0.85);
+}
+
+.worker-detail-section .profile-action .btn-primary:hover {
+    background: var(--svc-deep);
+    border-color: var(--svc-deep);
+}
+
+.worker-detail-section .detail-grid {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.worker-detail-section .detail-card {
+    background: linear-gradient(180deg, #ffffff, rgba(var(--svc-rgb), 0.045));
+    border: 1px solid rgba(var(--svc-rgb), 0.12);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base);
+}
+
+.worker-detail-section .detail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -22px rgba(var(--svc-rgb), 0.6);
+}
+
+.worker-detail-section .detail-card i {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--svc-soft);
+    color: var(--svc-deep);
+    font-size: 0.95rem;
+}
+
+/* ============================================================
+   4. Worker list — quick service chips
+   ============================================================ */
+.quick-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 4px 0 20px;
+}
+
+.quick-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    transition:
+        transform var(--dur-base) var(--ease-out),
+        background-color var(--dur-base),
+        border-color var(--dur-base),
+        color var(--dur-base),
+        box-shadow var(--dur-base);
+}
+
+.quick-chip i {
+    color: var(--svc);
+    font-size: 0.82rem;
+}
+
+.quick-chip:hover {
+    transform: translateY(-2px);
+    background: var(--svc-soft);
+    border-color: rgba(var(--svc-rgb), 0.35);
+    color: var(--svc-deep);
+    box-shadow: 0 10px 20px -16px rgba(var(--svc-rgb), 0.65);
+}
+
+.quick-chip.is-active {
+    background: var(--svc);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 12px 24px -14px rgba(var(--svc-rgb), 0.85);
+}
+
+.quick-chip.is-active i {
+    color: #fff;
+}
+
+/* Mobile filters stay tucked away until needed */
+.filter-mobile-bar {
+    display: none;
+}
+
+@media (max-width: 960px) {
+    .filter-mobile-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 4px 0 18px;
+    }
+
+    .filter-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--gray-200);
+        background: var(--white);
+        color: var(--gray-800);
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        box-shadow: 0 10px 24px -20px rgba(15, 23, 42, 0.55);
+        cursor: pointer;
+        transition: border-color var(--dur-base), background var(--dur-base), color var(--dur-base);
+    }
+
+    .filter-toggle:hover,
+    .filter-toggle.is-open {
+        border-color: rgba(124, 58, 237, 0.28);
+        background: rgba(124, 58, 237, 0.06);
+        color: var(--primary-dark);
+    }
+
+    .filter-toggle__chev {
+        font-size: 0.7rem;
+        transition: transform var(--dur-base) var(--ease-out);
+    }
+
+    .filter-toggle.is-open .filter-toggle__chev {
+        transform: rotate(180deg);
+    }
+
+    .filter-mobile-note {
+        font-size: 0.8rem;
+        color: var(--gray-500);
+    }
+
+    .worker-layout .filter-sidebar {
+        display: none;
+    }
+
+    .worker-layout .filter-sidebar.is-open {
+        display: block;
+        opacity: 1;
+        transform: none;
+        margin-bottom: 22px;
+    }
+}
+
+/* Keep filters reachable while browsing results */
+@media (min-width: 961px) {
+    .filter-sidebar {
+        position: sticky;
+        top: 88px;
+        align-self: start;
+        max-height: calc(100vh - 108px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--gray-300) transparent;
+    }
+}
+
+/* ============================================================
+   5. Page headers + steps
+   ============================================================ */
+
+.page-header h1 {
+    letter-spacing: -0.025em;
+}
+
+.step-card:nth-child(1) .step-number {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    box-shadow: 0 12px 24px -14px rgba(124, 58, 237, 0.8);
+}
+
+.step-card:nth-child(2) .step-number {
+    background: linear-gradient(135deg, #16a34a, #4ade80);
+    box-shadow: 0 12px 24px -14px rgba(22, 163, 74, 0.8);
+}
+
+.step-card:nth-child(3) .step-number {
+    background: linear-gradient(135deg, #d97706, #fbbf24);
+    box-shadow: 0 12px 24px -14px rgba(217, 119, 6, 0.8);
+}
+
+/* ============================================================
+   6. Auth pages — friendly split panel
+   ============================================================ */
+
+.auth-section--split {
+    padding: 44px 0 72px;
+    min-height: calc(100vh - 72px);
+}
+
+.auth-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    max-width: 1060px;
+    margin: 0 auto;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    box-shadow: 0 50px 100px -60px rgba(37, 20, 70, 0.6);
+}
+
+.auth-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 660px;
+    padding: 88px 36px 44px;
+    color: #fff;
+    background: #150e29;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.auth-visual__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 36%;
+    opacity: 0.62;
+    z-index: -2;
+}
+
+.auth-visual__veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(180deg, rgba(17, 11, 34, 0.45) 0%, rgba(17, 11, 34, 0.55) 46%, rgba(17, 11, 34, 0.93) 100%),
+        linear-gradient(90deg, rgba(17, 11, 34, 0.78) 0%, rgba(17, 11, 34, 0.08) 100%);
+}
+
+.auth-visual__eyebrow {
+    position: absolute;
+    top: 26px;
+    left: 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.auth-visual__eyebrow .live-dot {
+    --tone: #4ade80;
+    --tone-rgb: 74, 222, 128;
+}
+
+.auth-visual__content {
+    position: relative;
+    z-index: 2;
+    max-width: 380px;
+}
+
+.auth-visual__content h2 {
+    font-size: clamp(2rem, 3vw, 2.55rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    color: #fff;
+    margin-bottom: 14px;
+}
+
+.auth-visual__content p {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.68);
+    max-width: 36ch;
+    margin-bottom: 24px;
+}
+
+.auth-visual__proof {
+    display: flex;
+    gap: 26px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.auth-visual__proof div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.auth-visual__proof strong {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.auth-visual__proof span {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.52);
+}
+
+.auth-visual__card {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 12px 14px;
+    max-width: 320px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    animation: authFloat 6s var(--ease-in-out) infinite alternate;
+}
+
+.auth-visual__card i {
+    font-size: 1.05rem;
+    color: #4ade80;
+}
+
+.auth-visual__card strong {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.auth-visual__card span {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+@keyframes authFloat {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(0, -7px, 0); }
+}
+
+.auth-card--split {
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: clamp(32px, 4.4vw, 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 660px;
+}
+
+.auth-card--split h2 {
+    text-align: left;
+    font-size: clamp(1.6rem, 2.2vw, 1.95rem);
+    letter-spacing: -0.025em;
+}
+
+.auth-card--split .auth-subtitle {
+    text-align: left;
+    margin-bottom: 26px;
+    color: var(--gray-500);
+}
+
+.auth-card--split .auth-form .btn-block {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+}
+
+.auth-card--split .auth-footer {
+    margin-top: 22px;
+    padding-top: 20px;
+}
+
+.auth-card--split .auth-footer p {
+    font-size: 0.86rem;
+}
+
+.auth-card--split .demo-credentials {
+    margin-top: 20px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.05), rgba(34, 197, 94, 0.05));
+}
+
+.demo-fill {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.demo-fill button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    background: #fff;
+    color: var(--primary);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base), color var(--dur-base), border-color var(--dur-base);
+}
+
+.demo-fill button:hover {
+    transform: translateY(-2px);
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .auth-section--split {
+        padding: 24px 0 56px;
+    }
+
+    .auth-shell {
+        grid-template-columns: 1fr;
+        border-radius: 24px;
+    }
+
+    .auth-visual {
+        min-height: 236px;
+        padding: 70px 26px 26px;
+        justify-content: center;
+    }
+
+    .auth-visual__eyebrow {
+        top: 18px;
+        left: 18px;
+    }
+
+    .auth-visual__content h2 {
+        font-size: 1.7rem;
+        margin-bottom: 0;
+    }
+
+    .auth-visual__content p,
+    .auth-visual__proof,
+    .auth-visual__card {
+        display: none;
+    }
+
+    .auth-card--split {
+        min-height: 0;
+        padding: 26px 22px 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-visual__card {
+        animation: none;
+    }
+}
+
+/* ============================================================
+   7. Dashboard + misc polish
+   ============================================================ */
+
+.dashboard-header {
+    padding: 20px 24px;
+    border-radius: 20px;
+    background:
+        linear-gradient(120deg, rgba(124, 58, 237, 0.07), rgba(34, 197, 94, 0.06) 55%, rgba(6, 182, 212, 0.06));
+    border: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+.dashboard-grid {
+    margin-top: 4px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.actions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.dashboard-actions {
+    background: linear-gradient(180deg, #fff, rgba(124, 58, 237, 0.025));
+    border: 1px solid var(--gray-200);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+@media (max-width: 640px) {
+    .dashboard-header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 18px;
+    }
+
+    .dashboard-header .ml-auto {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+
+/* ============================================================
+   8. Booking flow
+   ============================================================ */
+
+.booking-page .booking-summary .worker-avatar {
+    background: linear-gradient(135deg, var(--svc), var(--svc-2));
+    color: #fff;
+    box-shadow: 0 12px 24px -14px rgba(var(--svc-rgb), 0.8);
+}
+
+.booking-page .service-badge {
+    background: linear-gradient(135deg, var(--svc), var(--svc-2));
+    color: #fff;
+}
+
+.booking-page .subtype-card:hover {
+    border-color: rgba(var(--svc-rgb), 0.35);
+    box-shadow: 0 16px 32px -24px rgba(var(--svc-rgb), 0.7);
+}
+
+.booking-page .subtype-card.selected {
+    border-color: var(--svc);
+    background: linear-gradient(135deg, rgba(var(--svc-rgb), 0.09), rgba(var(--svc-rgb), 0.02));
+    box-shadow: 0 0 0 3px rgba(var(--svc-rgb), 0.12);
+}
+
+.booking-page .subtype-icon,
+.booking-page .subtype-check {
+    background: linear-gradient(135deg, var(--svc), var(--svc-2));
+}
+
+.booking-page .section-info strong {
+    color: var(--svc-deep);
+}
+
+.booking-page .booking-header h1 i,
+.booking-page .form-section h3 i {
+    color: var(--svc);
+}
+
+.booking-page .service-card-select:hover {
+    border-color: rgba(var(--svc-rgb), 0.3);
+    box-shadow: 0 20px 40px -24px rgba(var(--svc-rgb), 0.7);
+}
+
+.booking-page .service-card-select.selected {
+    border-color: var(--svc);
+    background: linear-gradient(135deg, rgba(var(--svc-rgb), 0.1), rgba(var(--svc-rgb), 0.025));
+}
+
+.booking-page .service-card-select .service-icon {
+    background: linear-gradient(135deg, var(--svc), var(--svc-2));
+}
+
+.booking-page .booking-summary h3 i {
+    color: var(--svc);
+}
+
+.booking-page .btn-primary {
+    background: var(--svc);
+    border-color: var(--svc);
+    box-shadow: 0 16px 28px -18px rgba(var(--svc-rgb), 0.85);
+}
+
+.booking-page .btn-primary:hover {
+    background: var(--svc-deep);
+    border-color: var(--svc-deep);
+}
+
+
+/* ============================================================
+   9. Trust cards — colour-coded reassurance
+   ============================================================ */
+
+.trust-card:nth-child(1) { --trust: #7c3aed; --trust-2: #a78bfa; --trust-rgb: 124, 58, 237; }
+.trust-card:nth-child(2) { --trust: #d97706; --trust-2: #fbbf24; --trust-rgb: 217, 119, 6; }
+.trust-card:nth-child(3) { --trust: #0891b2; --trust-2: #22d3ee; --trust-rgb: 8, 145, 178; }
+.trust-card:nth-child(4) { --trust: #16a34a; --trust-2: #4ade80; --trust-rgb: 22, 163, 74; }
+
+.trust-card .trust-icon {
+    background: rgba(var(--trust-rgb), 0.1);
+    color: var(--trust);
+}
+
+.trust-card:hover {
+    border-color: rgba(var(--trust-rgb), 0.25);
+    box-shadow: 0 18px 36px -26px rgba(var(--trust-rgb), 0.65);
+}
+
+.trust-card:hover .trust-icon {
+    background: linear-gradient(135deg, var(--trust), var(--trust-2));
+    color: #fff;
+    box-shadow: 0 12px 24px -14px rgba(var(--trust-rgb), 0.8);
+}

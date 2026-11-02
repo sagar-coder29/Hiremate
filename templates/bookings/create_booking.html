@@ -10,7 +10,7 @@
 {% endblock %}
 
 {% block content %}
-<section class="booking-page">
+<section class="booking-page" data-service="{{ worker.service_type }}">
     <div class="container">
         <a href="{% url 'profiles:worker_detail' worker.pk %}" class="back-link">
             <i class="fas fa-arrow-left"></i> Back to Profile

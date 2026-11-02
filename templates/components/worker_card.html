@@ -2,11 +2,9 @@
 Reusable Worker Card Component
 Usage: {% include "components/worker_card.html" with worker=worker %}
 {% endcomment %}
-<div class="worker-card fade-in" data-worker-id="{{ worker.pk }}">
+<div class="worker-card fade-in" data-worker-id="{{ worker.pk }}" data-service="{{ worker.service_type }}">
     <div class="worker-card-header">
-        <div class="worker-avatar">
-            <i class="fas fa-user-circle"></i>
-        </div>
+        <div class="worker-avatar" aria-hidden="true">{{ worker.user.get_full_name|slice:":1"|upper|default:"H" }}</div>
         <div class="worker-info">
             <div style="display: flex; align-items: center; gap: 6px;">
                 <h3>{{ worker.user.get_full_name }}</h3>
@@ -32,15 +30,13 @@ Usage: {% include "components/worker_card.html" with worker=worker %}
         </div>
         <div class="worker-rating">
             <div class="stars">
-                {% with full_stars=worker.average_rating|floatformat:0 %}
-                    {% for i in "12345" %}
-                        {% if forloop.counter <= full_stars %}
-                            <i class="fas fa-star"></i>
-                        {% else %}
-                            <i class="far fa-star"></i>
-                        {% endif %}
-                    {% endfor %}
-                {% endwith %}
+                {% for i in "12345" %}
+                    {% if forloop.counter <= worker.average_rating %}
+                        <i class="fas fa-star"></i>
+                    {% else %}
+                        <i class="far fa-star"></i>
+                    {% endif %}
+                {% endfor %}
             </div>
             <span class="rating-text">{{ worker.average_rating|floatformat:1 }} ({{ worker.total_ratings }})</span>
         </div>

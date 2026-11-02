@@ -6,8 +6,33 @@
 <section class="worker-list-section">
     <div class="container">
         <div class="page-header fade-in">
+            <span class="eyebrow-pill"><i class="fas fa-location-dot"></i> 500+ pros across 10 states</span>
             <h1>Find Service Professionals</h1>
             <p>Browse and filter workers by service, location, price, and rating</p>
+        </div>
+
+        <div class="quick-services fade-in" aria-label="Popular services">
+            <a href="{% url 'profiles:worker_list' %}?service=electrician" class="quick-chip {% if current_filters.service == 'electrician' %}is-active{% endif %}" data-service="electrician">
+                <i class="fas fa-bolt"></i> Electrician
+            </a>
+            <a href="{% url 'profiles:worker_list' %}?service=plumber" class="quick-chip {% if current_filters.service == 'plumber' %}is-active{% endif %}" data-service="plumber">
+                <i class="fas fa-wrench"></i> Plumber
+            </a>
+            <a href="{% url 'profiles:worker_list' %}?service=carpenter" class="quick-chip {% if current_filters.service == 'carpenter' %}is-active{% endif %}" data-service="carpenter">
+                <i class="fas fa-hammer"></i> Carpenter
+            </a>
+            <a href="{% url 'profiles:worker_list' %}?service=painter" class="quick-chip {% if current_filters.service == 'painter' %}is-active{% endif %}" data-service="painter">
+                <i class="fas fa-paint-roller"></i> Painter
+            </a>
+            <a href="{% url 'profiles:worker_list' %}?service=cleaner" class="quick-chip {% if current_filters.service == 'cleaner' %}is-active{% endif %}" data-service="cleaner">
+                <i class="fas fa-broom"></i> Cleaner
+            </a>
+            <a href="{% url 'profiles:worker_list' %}?service=mechanic" class="quick-chip {% if current_filters.service == 'mechanic' %}is-active{% endif %}" data-service="mechanic">
+                <i class="fas fa-car"></i> Mechanic
+            </a>
+            <a href="{% url 'profiles:worker_list' %}" class="quick-chip">
+                <i class="fas fa-layer-group"></i> All services
+            </a>
         </div>
 
         <form method="get" action="{% url 'profiles:worker_list' %}" id="filterForm">
@@ -18,8 +43,17 @@
                 </div>
             </div>
 
+            <div class="filter-mobile-bar">
+                <button type="button" class="filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="filterSidebar">
+                    <i class="fas fa-sliders"></i>
+                    <span>Filters</span>
+                    <i class="fas fa-chevron-down filter-toggle__chev"></i>
+                </button>
+                <span class="filter-mobile-note">City, price &amp; rating</span>
+            </div>
+
             <div class="worker-layout">
-                <aside class="filter-sidebar fade-in">
+                <aside class="filter-sidebar fade-in" id="filterSidebar">
                     <div class="filter-group">
                         <h4><i class="fas fa-tools"></i> Service Type</h4>
                         <select name="service" class="form-control filter-select">

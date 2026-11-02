@@ -3,34 +3,36 @@
 
 {% block title %}HireMate - Find Trusted Local Service Professionals{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home-motion.css' %}">
+{% endblock %}
+
 {% block content %}
-<section class="hero">
-    <!-- Modern 3D Background Effects -->
+<section class="hero hero--video">
     <div class="hero-bg-3d">
-        <!-- Gradient Mesh Background -->
-        <div class="gradient-mesh"></div>
-        
-        <!-- Floating Glassmorphic Blobs -->
-        <div class="glass-blob blob-1"></div>
-        <div class="glass-blob blob-2"></div>
-        <div class="glass-blob blob-3"></div>
-        
-        <!-- Floating Orbs -->
-        <div class="floating-orb orb-1"></div>
-        <div class="floating-orb orb-2"></div>
-        <div class="floating-orb orb-3"></div>
-        
-        <!-- Particle System -->
-        <div class="particles" id="particles"></div>
-        
-        <!-- Grid Pattern -->
-        <div class="grid-pattern"></div>
+        <video class="hero-video" data-ambient autoplay muted loop playsinline preload="auto"
+               poster="{% static 'images/posters/hero-poster.jpg' %}">
+            <source src="{% static 'videos/hero.mp4' %}" type="video/mp4">
+        </video>
+        <div class="hero-veil"></div>
     </div>
 
     <div class="container">
         <div class="hero-content">
-            <h1 class="hero-title">Find Trusted <span class="text-gradient">Service Professionals</span> Near You</h1>
-            <p class="hero-subtitle">Book electricians, plumbers, carpenters, and more — all verified and rated by your community.</p>
+            <div class="hero-eyebrow">
+                <span class="dot"></span>
+                500+ verified pros across 10 states
+            </div>
+            <h1 class="hero-title">
+                <span class="word" style="--i:0">Good</span>
+                <span class="word" style="--i:1">help</span>
+                <span class="word" style="--i:2">is</span>
+                <span class="word text-gradient" style="--i:3">closer</span>
+                <span class="word" style="--i:4">than</span>
+                <span class="word" style="--i:5">you</span>
+                <span class="word" style="--i:6">think.</span>
+            </h1>
+            <p class="hero-subtitle">Book verified electricians, plumbers, carpenters, painters and more — trusted by 20,000+ homes across India.</p>
             <div class="hero-actions">
                 <a href="{% url 'profiles:worker_list' %}" class="btn btn-cta btn-lg">
                     <i class="fas fa-search"></i> Find Workers
@@ -55,49 +57,221 @@
             </div>
         </div>
     </div>
+
+    <div class="hero-scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="rail"></span>
+    </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+        <div class="ticker__group">
+            <span class="ticker__item" data-service="electrician"><i class="fas fa-bolt"></i> Electricians</span>
+            <span class="ticker__item" data-service="plumber"><i class="fas fa-wrench"></i> Plumbers</span>
+            <span class="ticker__item" data-service="carpenter"><i class="fas fa-hammer"></i> Carpenters</span>
+            <span class="ticker__item" data-service="painter"><i class="fas fa-paint-roller"></i> Painters</span>
+            <span class="ticker__item" data-service="mechanic"><i class="fas fa-car"></i> Mechanics</span>
+            <span class="ticker__item" data-service="cleaner"><i class="fas fa-broom"></i> Cleaners</span>
+            <span class="ticker__item" data-service="gardener"><i class="fas fa-leaf"></i> Gardeners</span>
+            <span class="ticker__item" data-service="ac_repair"><i class="fas fa-snowflake"></i> AC Repair</span>
+        </div>
+        <div class="ticker__group" aria-hidden="true">
+            <span class="ticker__item" data-service="electrician"><i class="fas fa-bolt"></i> Electricians</span>
+            <span class="ticker__item" data-service="plumber"><i class="fas fa-wrench"></i> Plumbers</span>
+            <span class="ticker__item" data-service="carpenter"><i class="fas fa-hammer"></i> Carpenters</span>
+            <span class="ticker__item" data-service="painter"><i class="fas fa-paint-roller"></i> Painters</span>
+            <span class="ticker__item" data-service="mechanic"><i class="fas fa-car"></i> Mechanics</span>
+            <span class="ticker__item" data-service="cleaner"><i class="fas fa-broom"></i> Cleaners</span>
+            <span class="ticker__item" data-service="gardener"><i class="fas fa-leaf"></i> Gardeners</span>
+            <span class="ticker__item" data-service="ac_repair"><i class="fas fa-snowflake"></i> AC Repair</span>
+        </div>
+    </div>
+</div>
+
+<section class="showcase" id="showcase" data-tone="amber" aria-label="HireMate services in action">
+    <div class="showcase__aura" aria-hidden="true"></div>
+    <div class="container">
+        <header class="showcase__head fade-in">
+            <span class="eyebrow-pill"><span class="live-dot"></span> In the field</span>
+            <h2 class="section-title">See the work before you book.</h2>
+            <p class="section-subtitle">Real HireMate professionals, filmed on the job. The film rolls on its own — or pick a story.</p>
+        </header>
+
+        <div class="showcase__grid">
+            <div class="showcase__media fade-in">
+                <div class="showcase__frame">
+                    <div class="showcase__stage">
+                        <video class="showcase__video is-active" muted loop playsinline preload="auto"
+                               poster="{% static 'images/posters/carpenter-poster.jpg' %}">
+                            <source src="{% static 'videos/carpenter.mp4' %}" type="video/mp4">
+                        </video>
+                        <video class="showcase__video" muted loop playsinline preload="metadata"
+                               poster="{% static 'images/posters/painter-poster.jpg' %}">
+                            <source src="{% static 'videos/painter.mp4' %}" type="video/mp4">
+                        </video>
+                        <video class="showcase__video" muted loop playsinline preload="metadata"
+                               poster="{% static 'images/posters/mechanic-poster.jpg' %}">
+                            <source src="{% static 'videos/mechanic.mp4' %}" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="showcase__shade" aria-hidden="true"></div>
+
+                    <span class="showcase__place">
+                        <span class="live-dot"></span> Mumbai · booking now
+                    </span>
+
+                    <span class="showcase__chip">
+                        <i class="fas fa-circle-check"></i> Verified professional
+                    </span>
+
+                    <div class="showcase__nav">
+                        <button type="button" class="showcase__play" data-showcase-play aria-label="Pause the film" aria-pressed="false">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button type="button" data-showcase-dir="-1" aria-label="Previous scene">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <button type="button" data-showcase-dir="1" aria-label="Next scene">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="showcase__tabs" role="tablist" aria-label="Choose a scene">
+                    <button class="showcase__tab is-active" type="button" role="tab" id="showcaseTab0"
+                            aria-controls="showcasePanel0" aria-selected="true" data-tone="amber">
+                        <span class="showcase__tab-label"><i class="fas fa-hammer"></i> Carpentry</span>
+                        <span class="showcase__bar"><i></i></span>
+                    </button>
+                    <button class="showcase__tab" type="button" role="tab" id="showcaseTab1"
+                            aria-controls="showcasePanel1" aria-selected="false" tabindex="-1" data-tone="green">
+                        <span class="showcase__tab-label"><i class="fas fa-paint-roller"></i> Painting</span>
+                        <span class="showcase__bar"><i></i></span>
+                    </button>
+                    <button class="showcase__tab" type="button" role="tab" id="showcaseTab2"
+                            aria-controls="showcasePanel2" aria-selected="false" tabindex="-1" data-tone="blue">
+                        <span class="showcase__tab-label"><i class="fas fa-car"></i> Mechanic</span>
+                        <span class="showcase__bar"><i></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="showcase__copy fade-in">
+                <article class="showcase__panel is-active" id="showcasePanel0" role="tabpanel"
+                         aria-labelledby="showcaseTab0">
+                    <span class="showcase__kicker">01 · Carpentry</span>
+                    <h3 class="showcase__title">Built to fit your home.</h3>
+                    <p class="showcase__text">Shelves, doors and furniture repairs — measured, cut and finished on site by carpenters near you.</p>
+                    <ul class="showcase__points">
+                        <li><i class="fas fa-check"></i> Same-day measurements</li>
+                        <li><i class="fas fa-check"></i> Fair, upfront material costs</li>
+                        <li><i class="fas fa-check"></i> 30-day workmanship promise</li>
+                    </ul>
+                    <div class="showcase__actions">
+                        <a href="{% url 'profiles:worker_list' %}?service=carpenter" class="btn btn-tone">
+                            Book a carpenter <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <span class="showcase__from"><strong>4.9★</strong> Avg. reply 12 min</span>
+                    </div>
+                    <div class="showcase__trust">
+                        <span><i class="fas fa-shield-halved"></i> ID verified</span>
+                        <span><i class="fas fa-indian-rupee-sign"></i> No hidden charges</span>
+                        <span><i class="fas fa-rotate-left"></i> Free rework</span>
+                    </div>
+                </article>
+
+                <article class="showcase__panel" id="showcasePanel1" role="tabpanel"
+                         aria-labelledby="showcaseTab1">
+                    <span class="showcase__kicker">02 · Painting</span>
+                    <h3 class="showcase__title">Fresh walls. Zero mess.</h3>
+                    <p class="showcase__text">Furniture covered, surfaces prepped and low-odour paint applied — painters who leave the room cleaner than they found it.</p>
+                    <ul class="showcase__points">
+                        <li><i class="fas fa-check"></i> Furniture and floors covered</li>
+                        <li><i class="fas fa-check"></i> Low-odour, kid-safe paints</li>
+                        <li><i class="fas fa-check"></i> Clean-up included</li>
+                    </ul>
+                    <div class="showcase__actions">
+                        <a href="{% url 'profiles:worker_list' %}?service=painter" class="btn btn-tone">
+                            Book a painter <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <span class="showcase__from"><strong>4.9★</strong> Avg. reply 9 min</span>
+                    </div>
+                    <div class="showcase__trust">
+                        <span><i class="fas fa-shield-halved"></i> ID verified</span>
+                        <span><i class="fas fa-indian-rupee-sign"></i> No hidden charges</span>
+                        <span><i class="fas fa-rotate-left"></i> Free rework</span>
+                    </div>
+                </article>
+
+                <article class="showcase__panel" id="showcasePanel2" role="tabpanel"
+                         aria-labelledby="showcaseTab2">
+                    <span class="showcase__kicker">03 · Vehicle care</span>
+                    <h3 class="showcase__title">Back on the road.</h3>
+                    <p class="showcase__text">Engine, brake and tyre checks by mechanics who come to your doorstep — no garage queue, no waiting around.</p>
+                    <ul class="showcase__points">
+                        <li><i class="fas fa-check"></i> Doorstep diagnostics</li>
+                        <li><i class="fas fa-check"></i> Genuine parts, fair prices</li>
+                        <li><i class="fas fa-check"></i> Upfront quote before work</li>
+                    </ul>
+                    <div class="showcase__actions">
+                        <a href="{% url 'profiles:worker_list' %}?service=mechanic" class="btn btn-tone">
+                            Book a mechanic <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <span class="showcase__from"><strong>4.8★</strong> Avg. reply 15 min</span>
+                    </div>
+                    <div class="showcase__trust">
+                        <span><i class="fas fa-shield-halved"></i> ID verified</span>
+                        <span><i class="fas fa-indian-rupee-sign"></i> No hidden charges</span>
+                        <span><i class="fas fa-rotate-left"></i> Free recheck</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section class="services-section">
     <div class="container">
         <h2 class="section-title fade-in">Our Services</h2>
-        <p class="section-subtitle fade-in">Professional services at your fingertips</p>
+        <p class="section-subtitle fade-in">From leaky taps to full makeovers — pick a service and go</p>
         <div class="services-grid">
-            <a href="{% url 'profiles:worker_list' %}?service=electrician" class="service-card fade-in fade-in-delay-1">
+            <a href="{% url 'profiles:worker_list' %}?service=electrician" class="service-card fade-in fade-in-delay-1" data-service="electrician">
                 <div class="service-icon"><i class="fas fa-bolt"></i></div>
                 <h3>Electrician</h3>
                 <p>Wiring, repairs, installations</p>
             </a>
-            <a href="{% url 'profiles:worker_list' %}?service=plumber" class="service-card fade-in fade-in-delay-2">
+            <a href="{% url 'profiles:worker_list' %}?service=plumber" class="service-card fade-in fade-in-delay-2" data-service="plumber">
                 <div class="service-icon"><i class="fas fa-wrench"></i></div>
                 <h3>Plumber</h3>
                 <p>Pipes, fixtures, drainage</p>
             </a>
-            <a href="{% url 'profiles:worker_list' %}?service=carpenter" class="service-card fade-in fade-in-delay-3">
+            <a href="{% url 'profiles:worker_list' %}?service=carpenter" class="service-card fade-in fade-in-delay-3" data-service="carpenter">
                 <div class="service-icon"><i class="fas fa-hammer"></i></div>
                 <h3>Carpenter</h3>
                 <p>Furniture, woodwork, cabinets</p>
             </a>
-            <a href="{% url 'profiles:worker_list' %}?service=painter" class="service-card fade-in fade-in-delay-4">
+            <a href="{% url 'profiles:worker_list' %}?service=painter" class="service-card fade-in fade-in-delay-4" data-service="painter">
                 <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
                 <h3>Painter</h3>
                 <p>Interior, exterior, decorative</p>
             </a>
-            <a href="{% url 'profiles:worker_list' %}?service=cleaner" class="service-card fade-in fade-in-delay-1">
+            <a href="{% url 'profiles:worker_list' %}?service=cleaner" class="service-card fade-in fade-in-delay-1" data-service="cleaner">
                 <div class="service-icon"><i class="fas fa-broom"></i></div>
                 <h3>Cleaner</h3>
                 <p>Deep cleaning, maintenance</p>
             </a>
-            <a href="{% url 'profiles:worker_list' %}?service=mechanic" class="service-card fade-in fade-in-delay-2">
+            <a href="{% url 'profiles:worker_list' %}?service=mechanic" class="service-card fade-in fade-in-delay-2" data-service="mechanic">
                 <div class="service-icon"><i class="fas fa-car"></i></div>
                 <h3>Mechanic</h3>
                 <p>Vehicle repair, servicing</p>
             </a>
-            <a href="{% url 'profiles:worker_list' %}?service=gardener" class="service-card fade-in fade-in-delay-3">
+            <a href="{% url 'profiles:worker_list' %}?service=gardener" class="service-card fade-in fade-in-delay-3" data-service="gardener">
                 <div class="service-icon"><i class="fas fa-leaf"></i></div>
                 <h3>Gardener</h3>
                 <p>Landscaping, lawn care</p>
             </a>
-            <a href="{% url 'profiles:worker_list' %}?service=ac_repair" class="service-card fade-in fade-in-delay-4">
+            <a href="{% url 'profiles:worker_list' %}?service=ac_repair" class="service-card fade-in fade-in-delay-4" data-service="ac_repair">
                 <div class="service-icon"><i class="fas fa-snowflake"></i></div>
                 <h3>AC Repair</h3>
                 <p>Installation, servicing, gas refill</p>
@@ -109,7 +283,7 @@
 <section class="how-it-works">
     <div class="container">
         <h2 class="section-title fade-in">How It Works</h2>
-        <p class="section-subtitle fade-in">Simple steps to get the help you need</p>
+        <p class="section-subtitle fade-in">Three steps. No back-and-forth.</p>
         <div class="steps-grid">
             <div class="step-card fade-in fade-in-delay-1">
                 <div class="step-number">1</div>
@@ -133,7 +307,7 @@
 <section class="trust-section">
     <div class="container">
         <h2 class="section-title fade-in">Why Trust HireMate?</h2>
-        <p class="section-subtitle fade-in">Your safety and satisfaction are our top priorities</p>
+        <p class="section-subtitle fade-in">Safety first, always — for your home and your wallet.</p>
         <div class="trust-grid">
             <div class="trust-card fade-in fade-in-delay-1">
                 <div class="trust-icon">
@@ -169,8 +343,8 @@
 
 <section class="stats-section">
     <div class="container">
-        <h2 class="section-title fade-in">Why Choose HireMate?</h2>
-        <p class="section-subtitle fade-in">Trusted by thousands across India</p>
+        <h2 class="section-title fade-in">HireMate in numbers</h2>
+        <p class="section-subtitle fade-in">Real activity from across the platform</p>
         
         <div class="stats-grid">
             <div class="stats-card-horizontal fade-in">
@@ -270,14 +444,24 @@
     </div>
 </section>
 
-<section class="cta-section">
+<section class="cta-section cta-section--video">
+    <video class="cta-video" data-ambient muted loop playsinline preload="none"
+           poster="{% static 'images/posters/painter-poster.jpg' %}">
+        <source src="{% static 'videos/painter.mp4' %}" type="video/mp4">
+    </video>
+    <div class="cta-veil" aria-hidden="true"></div>
     <div class="container">
         <div class="cta-content fade-in">
-            <h2>Ready to Get Started?</h2>
-            <p>Join HireMate today and connect with skilled professionals in your area.</p>
+            <h2>Your to-do list ends here.</h2>
+            <p>Join 20,000+ homes and 500+ verified pros already getting things done with HireMate.</p>
             <div class="cta-actions">
                 <a href="{% url 'accounts:register_customer' %}" class="btn btn-cta btn-lg">Sign Up as Customer</a>
                 <a href="{% url 'accounts:register_worker' %}" class="btn btn-outline btn-lg">Register as Worker</a>
+            </div>
+            <div class="cta-proof">
+                <span><i class="fas fa-shield-halved"></i> Verified pros</span>
+                <span><i class="fas fa-lock"></i> Secure booking</span>
+                <span><i class="fas fa-star"></i> 4.9 average rating</span>
             </div>
         </div>
     </div>
@@ -285,55 +469,9 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="{% static 'js/showcase.js' %}"></script>
 <script>
-// Create floating particles dynamically
 document.addEventListener('DOMContentLoaded', function() {
-    const particlesContainer = document.getElementById('particles');
-    if (particlesContainer) {
-        const particleCount = 30;
-        
-        for (let i = 0; i < particleCount; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'dynamic-particle';
-            particle.style.cssText = `
-                position: absolute;
-                width: ${Math.random() * 4 + 2}px;
-                height: ${Math.random() * 4 + 2}px;
-                background: rgba(255, 255, 255, ${Math.random() * 0.5 + 0.2});
-                border-radius: 50%;
-                left: ${Math.random() * 100}%;
-                top: ${Math.random() * 100}%;
-                animation: particleFloat ${Math.random() * 10 + 10}s ease-in-out infinite;
-                animation-delay: ${Math.random() * 5}s;
-                pointer-events: none;
-            `;
-            particlesContainer.appendChild(particle);
-        }
-    }
-    
-    // Parallax effect on mouse move
-    const hero = document.querySelector('.hero');
-    const blobs = document.querySelectorAll('.glass-blob');
-    const orbs = document.querySelectorAll('.floating-orb');
-    
-    if (hero) {
-        hero.addEventListener('mousemove', function(e) {
-            const rect = hero.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width;
-            const y = (e.clientY - rect.top) / rect.height;
-            
-            blobs.forEach((blob, i) => {
-                const speed = (i + 1) * 15;
-                blob.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
-            });
-            
-            orbs.forEach((orb, i) => {
-                const speed = (i + 1) * 10;
-                orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
-            });
-        });
-    }
-    
     // Monthly Bookings Chart
     const chartCtx = document.getElementById('monthlyBookingsChart').getContext('2d');
     
@@ -408,24 +546,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-<style>
-@keyframes particleFloat {
-    0%, 100% { 
-        transform: translateY(0) translateX(0) scale(1);
-        opacity: 0.3;
-    }
-    25% { 
-        transform: translateY(-30px) translateX(10px) scale(1.2);
-        opacity: 0.8;
-    }
-    50% { 
-        transform: translateY(-15px) translateX(-15px) scale(0.8);
-        opacity: 0.5;
-    }
-    75% { 
-        transform: translateY(-40px) translateX(5px) scale(1.1);
-        opacity: 0.9;
-    }
-}
-</style>
 {% endblock %}

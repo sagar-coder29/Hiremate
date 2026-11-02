@@ -1,48 +1,95 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Register as {{ role|title }} - HireMate{% endblock %}
 
 {% block content %}
-<section class="auth-section">
+<section class="auth-section auth-section--split">
     <div class="container">
-        <div class="auth-card fade-in">
-            <h2>Create Your Account</h2>
-            <p class="auth-subtitle">Sign up as a <strong>{{ role|title }}</strong></p>
+        <div class="auth-shell fade-in">
+            <aside class="auth-visual">
+                <video class="auth-visual__video" data-ambient autoplay muted loop playsinline preload="metadata"
+                       poster="{% static 'images/posters/hero-poster.jpg' %}">
+                    <source src="{% static 'videos/hero.mp4' %}" type="video/mp4">
+                </video>
+                <div class="auth-visual__veil" aria-hidden="true"></div>
 
-            <div class="role-toggle">
-                <a href="{% url 'accounts:register_customer' %}" class="role-btn {% if role == 'customer' %}active{% endif %}">
-                    <i class="fas fa-user"></i> Customer
-                </a>
-                <a href="{% url 'accounts:register_worker' %}" class="role-btn {% if role == 'worker' %}active{% endif %}">
-                    <i class="fas fa-briefcase"></i> Worker
-                </a>
-            </div>
+                <span class="auth-visual__eyebrow"><span class="live-dot"></span> Join HireMate</span>
 
-            <form method="post" class="auth-form">
-                {% csrf_token %}
-                {% for field in form %}
-                <div class="form-group">
-                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                    <input type="{{ field.field.widget.input_type|default:'text' }}"
-                           name="{{ field.html_name }}"
-                           id="{{ field.id_for_label }}"
-                           class="form-control {% if field.errors %}is-invalid{% endif %}"
-                           value="{{ field.value|default:'' }}"
-                           {% if field.field.required %}required{% endif %}
-                           placeholder="{{ field.label }}">
-                    {% if field.errors %}
-                    <div class="field-error">{{ field.errors.0 }}</div>
-                    {% endif %}
-                    {% if field.help_text %}
-                    <small class="field-help">{{ field.help_text }}</small>
+                <div class="auth-visual__content">
+                    {% if role == 'worker' %}
+                    <h2>Work on<br>your terms.</h2>
+                    <p>Set your rates, choose your jobs and get paid on time. Your next customer is already looking.</p>
+                    <div class="auth-visual__proof">
+                        <div><strong>₹0</strong><span>Joining fee</span></div>
+                        <div><strong>10</strong><span>States</span></div>
+                        <div><strong>48h</strong><span>Avg. first job</span></div>
+                    </div>
+                    <div class="auth-visual__card">
+                        <i class="fas fa-wallet"></i>
+                        <div>
+                            <strong>On-time payouts</strong>
+                            <span>No chasing customers for money</span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <h2>Good help is<br>one tap away.</h2>
+                    <p>Create a free account and book a verified professional in under a minute.</p>
+                    <div class="auth-visual__proof">
+                        <div><strong>500+</strong><span>Verified pros</span></div>
+                        <div><strong>4.9★</strong><span>Avg. rating</span></div>
+                        <div><strong>1 min</strong><span>To book</span></div>
+                    </div>
+                    <div class="auth-visual__card">
+                        <i class="fas fa-shield-halved"></i>
+                        <div>
+                            <strong>Safe to book</strong>
+                            <span>Verified IDs and secure payments</span>
+                        </div>
+                    </div>
                     {% endif %}
                 </div>
-                {% endfor %}
-                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
-            </form>
+            </aside>
 
-            <div class="auth-footer">
-                <p>Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+            <div class="auth-card auth-card--split">
+                <h2>Create your account.</h2>
+                <p class="auth-subtitle">Sign up as a <strong>{{ role|title }}</strong> — it takes less than a minute.</p>
+
+                <div class="role-toggle">
+                    <a href="{% url 'accounts:register_customer' %}" class="role-btn {% if role == 'customer' %}active{% endif %}">
+                        <i class="fas fa-user"></i> Customer
+                    </a>
+                    <a href="{% url 'accounts:register_worker' %}" class="role-btn {% if role == 'worker' %}active{% endif %}">
+                        <i class="fas fa-briefcase"></i> Worker
+                    </a>
+                </div>
+
+                <form method="post" class="auth-form">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        <input type="{{ field.field.widget.input_type|default:'text' }}"
+                               name="{{ field.html_name }}"
+                               id="{{ field.id_for_label }}"
+                               class="form-control {% if field.errors %}is-invalid{% endif %}"
+                               value="{{ field.value|default:'' }}"
+                               {% if field.field.required %}required{% endif %}
+                               placeholder="{{ field.label }}">
+                        {% if field.errors %}
+                        <div class="field-error">{{ field.errors.0 }}</div>
+                        {% endif %}
+                        {% if field.help_text %}
+                        <small class="field-help">{{ field.help_text }}</small>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+                </div>
             </div>
         </div>
     </div>
